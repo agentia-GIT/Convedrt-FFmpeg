@@ -1,11 +1,11 @@
 {
-  "version": "8h",
-  "released": "2026-11-17",
-  "ps1": "powershell/Convert-ToHEVC_V8h.ps1",
-  "exe": "release/Convert-ToHEVC_V8h.exe",
+  "version": "8i",
+  "released": "2026-12-13",
+  "ps1": "powershell/Convert-ToHEVC_V8i.ps1",
+  "exe": "release/Convert-ToHEVC_V8i.exe",
   "logo": "release/logo.jpg",
-  "sha256_ps1": "f3cfb822667f264967295daeaefd261fab61fdbdb1199609962b9aef6a02e2cb",
-  "sha256_exe": "7daa6553363e281cb366b4966825b885513354a509b5998001a4188ee2fc1bee",
+  "sha256_ps1": "2281c1dae1dc7072ad68513ec895fb63e29b98d9f3c1125c39e31e367e4f4b3f",
+  "sha256_exe": "b421051da86c4a33b05a81930b0ce7f31d26044999d50cbb31b01b7bb5c216b1",
   "sha256_logo": "bcd918f953f61f2b906627c06700c7a5a0e501cd0690c96ea15d406c43c317db",
-  "notes": "V8h : NVENC avec FFmpeg 9 : options -spatial_aq/-temporal_aq supprimees, forme -spatial-aq/-temporal-aq detectee par sonde (repli sans AQ) et utilisee pour l'encodage."
+  "notes": "V8i : valide avec FFmpeg 9.1 (filtres et options x265/NVENC) ; apres une mise a jour FFmpeg, NVENC est re-teste (pilote exige affiche en cas de regression) et le rapport systeme est relance."
 }
