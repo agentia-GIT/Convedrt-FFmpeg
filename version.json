@@ -1,11 +1,11 @@
 {
-  "version": "8i",
-  "released": "2026-12-13",
-  "ps1": "powershell/Convert-ToHEVC_V8i.ps1",
-  "exe": "release/Convert-ToHEVC_V8i.exe",
+  "version": "8j",
+  "released": "2026-12-28",
+  "ps1": "powershell/Convert-ToHEVC_V8j.ps1",
+  "exe": "release/Convert-ToHEVC_V8j.exe",
   "logo": "release/logo.jpg",
-  "sha256_ps1": "2281c1dae1dc7072ad68513ec895fb63e29b98d9f3c1125c39e31e367e4f4b3f",
-  "sha256_exe": "b421051da86c4a33b05a81930b0ce7f31d26044999d50cbb31b01b7bb5c216b1",
+  "sha256_ps1": "9db4fce5c3279701b15dcb11048ba1a7422f1a88a38a328c2658eb5cc3fea3e0",
+  "sha256_exe": "9aa751869f8afb62678623024e440dc76a562123560571798e223ac3b7114417",
   "sha256_logo": "bcd918f953f61f2b906627c06700c7a5a0e501cd0690c96ea15d406c43c317db",
-  "notes": "V8i : valide avec FFmpeg 9.1 (filtres et options x265/NVENC) ; apres une mise a jour FFmpeg, NVENC est re-teste (pilote exige affiche en cas de regression) et le rapport systeme est relance."
+  "notes": "V8j : NVENC ultra qualite (tune uhq + filtre temporel, avec sonde et repli), detection Dolby Vision, option Contenu Animation/Grain (x265), valide avec FFmpeg 9.1. Depot et documentation reorganises (docs/, prompts/, archive/)."
 }

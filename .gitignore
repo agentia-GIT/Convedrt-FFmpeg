@@ -4,3 +4,6 @@ ffplay.exe
 ffprobe.exe
 log.txt
 *.log
+# fichiers temporaires de build du lanceur
+tools/build-exe/app.rc
+tools/build-exe/script.ps1
