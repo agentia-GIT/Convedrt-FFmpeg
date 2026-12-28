@@ -1,0 +1,43 @@
+# Reconstruit le ZIP unique contenant les 5 applications audio/video.
+# Relancer apres chaque mise a jour d'une application (bouton "Run workflow").
+name: Bundle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bundle.yml']
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Telecharger et assembler les 5 applications
+        run: |
+          set -euo pipefail
+          root=Applications-Audio-Video
+          mkdir -p "$root" tmp
+          add() {
+            curl -fsSL --retry 3 -o "tmp/a.zip" "https://github.com/agentia-GIT/$2"
+            mkdir -p "$root/$1"
+            unzip -q tmp/a.zip -d "$root/$1"
+            rm tmp/a.zip
+          }
+          add "Surround Studio" "Surround-Studio/releases/latest/download/SurroundStudio-win64.zip"
+          add "PlatFormAV"      "PlatFormAV/releases/latest/download/PlatFormAV-win-x64.zip"
+          add "SyncDuo"         "Syn-Duo/raw/main/zip/SyncDuo-win64.zip"
+          add "Lecteur AV"      "P-Lite/raw/main/zip/Lecteur-AV-win64.zip"
+          add "Convert-ToHEVC"  "Convedrt-FFmpeg/raw/main/zip/Convert-ToHEVC-win64.zip"
+          zip -qr Toutes-les-applications-win64.zip "$root"
+          ls -l Toutes-les-applications-win64.zip
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=toutes-applications
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Toutes les applications audio/video (Windows)" \
+              --notes "Surround Studio, PlatFormAV, SyncDuo, Lecteur AV et Convert-ToHEVC dans un seul ZIP. Decompresser, puis ouvrir le dossier de l'application voulue."
+          gh release upload "$tag" Toutes-les-applications-win64.zip --clobber -R "$GITHUB_REPOSITORY"
