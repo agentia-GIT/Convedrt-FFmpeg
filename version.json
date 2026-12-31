@@ -1,11 +1,11 @@
 {
-  "version": "8j",
-  "released": "2026-12-28",
-  "ps1": "powershell/Convert-ToHEVC_V8j.ps1",
-  "exe": "release/Convert-ToHEVC_V8j.exe",
+  "version": "8k",
+  "released": "2026-12-31",
+  "ps1": "powershell/Convert-ToHEVC_V8k.ps1",
+  "exe": "release/Convert-ToHEVC_V8k.exe",
   "logo": "release/logo.jpg",
-  "sha256_ps1": "9db4fce5c3279701b15dcb11048ba1a7422f1a88a38a328c2658eb5cc3fea3e0",
-  "sha256_exe": "9aa751869f8afb62678623024e440dc76a562123560571798e223ac3b7114417",
+  "sha256_ps1": "633465e36b0b2a6b15651e61ea61ea7efea5af2eabc56b43c2687eec7996d1a6",
+  "sha256_exe": "a7919c3a70de4dcd162966183f06e3d4283e2046a7b042c120932f92b694747e",
   "sha256_logo": "bcd918f953f61f2b906627c06700c7a5a0e501cd0690c96ea15d406c43c317db",
-  "notes": "V8j : NVENC ultra qualite (tune uhq + filtre temporel, avec sonde et repli), detection Dolby Vision, option Contenu Animation/Grain (x265), valide avec FFmpeg 9.1. Depot et documentation reorganises (docs/, prompts/, archive/)."
+  "notes": "V8k : case Optimisation grand ecran (75 pouces) cochee d'office, sans upscaling : cibles de qualite relevees, CRF/CQ -2, psychovisuel x265, NVENC uhq, filtres plus doux. Compromis qualite / poids (plafond = debit de la source)."
 }

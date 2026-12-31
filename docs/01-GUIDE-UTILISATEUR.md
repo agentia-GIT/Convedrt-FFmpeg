@@ -10,7 +10,7 @@ Variante script : `powershell\Convert-ToHEVC_V8j.ps1` via `Convert-ToHEVC.cmd` (
 ## 2. Utilisation
 1. Ajouter des vidéos (glisser-déposer ou bouton). Tout format lisible par FFmpeg (MKV, MP4, AVI, MPEG, TS, VOB…).
 2. Choisir le **dossier de sortie**, le **profil** (Rapide / Équilibre / Archivage) et le **mode** de qualité.
-3. Cocher au besoin : *Upscaling 1080p HD*, *Encodage 2 passes*, *Accélération NVIDIA / Intel*, *Comparaison des couleurs avant compression*.
+3. **Optimisation grand écran** (cochée d'office) : qualité maximale pour un écran de 75 pouces, sans changer la résolution (voir §3 bis). Cocher au besoin : *Upscaling 1080p HD*, *Encodage 2 passes*, *Accélération NVIDIA / Intel*, *Comparaison des couleurs avant compression*.
 4. *Convertir*. Chaque fichier devient `<nom>_X265.mkv`. Les originaux ne sont pas modifiés.
 5. Le journal (`log.txt`, dans le dossier de sortie) détaille pour chaque vidéo : analyse, filtres, pistes, commande ffmpeg, progression, score VMAF final, taille avant/après.
 
@@ -28,6 +28,16 @@ Variante script : `powershell\Convert-ToHEVC_V8j.ps1` via `Convert-ToHEVC.cmd` (
 | Débit cible | débit de la source divisé par un rapport propre au codec (MPEG-2 /3,2 ; MPEG-4 /2,6 ; H.264 /1,8…) |
 
 Le poids est plafonné au débit de la source (jamais plus gros) sauf en upscaling. Le **10 bits** (HEVC Main10) est utilisé dès que l'encodeur le permet. **HDR10 → x265 CPU, CRF fixe**, métadonnées conservées.
+
+## 3 bis. Optimisation grand écran (75 pouces)
+Case cochée par défaut, au-dessus de *Upscaling*. Elle n'agrandit pas l'image : elle ajuste les réglages pour conserver détails, textures et dégradés visibles sur grand écran.
+| Profil | Cible VMAF (SSIM) | CRF x265 / CQ NVENC (mode Fixe) | x265 |
+|---|---|---|---|
+| Rapide | 94,5 (0,985) | 20 / 22 | slow |
+| Équilibre | 96 (0,990) | 18 / 20 | slow |
+| Archivage | 97,5 (0,994) | 16 / 17 | slower |
+Autres réglages : x265 `psy-rd 2.0`, `psy-rdoq 1.5`, `deblock -1,-1`, `limit-sao`, `rc-lookahead 60` ; NVENC `-tune uhq` + `aq-strength 10` ; deblock fort et débruitage plus doux ; mode Débit cible ×1,18.
+Compromis : le fichier est un peu plus gros qu'avant (jamais plus que le débit de la source). Décocher la case pour retrouver les réglages de la V8j.
 
 ## 4. Traitements automatiques (fenêtre « Options qualité / analyse… »)
 Chaque option est **Auto / Oui / Non**. En Auto, la décision vient de l'analyse de la vidéo.
