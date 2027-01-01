@@ -1,11 +1,11 @@
 {
-  "version": "8k",
-  "released": "2026-12-31",
-  "ps1": "powershell/Convert-ToHEVC_V8k.ps1",
-  "exe": "release/Convert-ToHEVC_V8k.exe",
+  "version": "8l",
+  "released": "2027-01-01",
+  "ps1": "powershell/Convert-ToHEVC_V8l.ps1",
+  "exe": "release/Convert-ToHEVC_V8l.exe",
   "logo": "release/logo.jpg",
-  "sha256_ps1": "633465e36b0b2a6b15651e61ea61ea7efea5af2eabc56b43c2687eec7996d1a6",
-  "sha256_exe": "a7919c3a70de4dcd162966183f06e3d4283e2046a7b042c120932f92b694747e",
+  "sha256_ps1": "60479d83181967b71edb1b1b36ae2f4659374e4979d9e774f7648f5fba487e1f",
+  "sha256_exe": "4796ee38d661b8ddae583768fd7da6a82fb189d46c44e938635ac9c4283eaee5",
   "sha256_logo": "bcd918f953f61f2b906627c06700c7a5a0e501cd0690c96ea15d406c43c317db",
-  "notes": "V8k : case Optimisation grand ecran (75 pouces) cochee d'office, sans upscaling : cibles de qualite relevees, CRF/CQ -2, psychovisuel x265, NVENC uhq, filtres plus doux. Compromis qualite / poids (plafond = debit de la source)."
+  "notes": "V8l : prise en charge des sources .ts (audio AAC endommage : controle avant encodage, audio reencode automatiquement, nouvel essai automatique) ; plafond de debit x1,25 avec l'optimisation grand ecran."
 }

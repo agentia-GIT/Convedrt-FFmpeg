@@ -27,7 +27,7 @@ Variante script : `powershell\Convert-ToHEVC_V8j.ps1` via `Convert-ToHEVC.cmd` (
 | Fixe | CRF/CQ du profil (CRF 22/20/18, CQ 24/22/19) |
 | Débit cible | débit de la source divisé par un rapport propre au codec (MPEG-2 /3,2 ; MPEG-4 /2,6 ; H.264 /1,8…) |
 
-Le poids est plafonné au débit de la source (jamais plus gros) sauf en upscaling. Le **10 bits** (HEVC Main10) est utilisé dès que l'encodeur le permet. **HDR10 → x265 CPU, CRF fixe**, métadonnées conservées.
+Le poids est plafonné au débit de la source (jusqu'à ×1,25 avec l'Optimisation grand écran) sauf en upscaling. Le **10 bits** (HEVC Main10) est utilisé dès que l'encodeur le permet. **HDR10 → x265 CPU, CRF fixe**, métadonnées conservées.
 
 ## 3 bis. Optimisation grand écran (75 pouces)
 Case cochée par défaut, au-dessus de *Upscaling*. Elle n'agrandit pas l'image : elle ajuste les réglages pour conserver détails, textures et dégradés visibles sur grand écran.
@@ -37,7 +37,7 @@ Case cochée par défaut, au-dessus de *Upscaling*. Elle n'agrandit pas l'image 
 | Équilibre | 96 (0,990) | 18 / 20 | slow |
 | Archivage | 97,5 (0,994) | 16 / 17 | slower |
 Autres réglages : x265 `psy-rd 2.0`, `psy-rdoq 1.5`, `deblock -1,-1`, `limit-sao`, `rc-lookahead 60` ; NVENC `-tune uhq` + `aq-strength 10` ; deblock fort et débruitage plus doux ; mode Débit cible ×1,18.
-Compromis : le fichier est un peu plus gros qu'avant (jamais plus que le débit de la source). Décocher la case pour retrouver les réglages de la V8j.
+Compromis : le fichier est un peu plus gros qu'avant (au plus 25 % au-dessus du débit de la source). Décocher la case pour retrouver les réglages de la V8j.
 
 ## 4. Traitements automatiques (fenêtre « Options qualité / analyse… »)
 Chaque option est **Auto / Oui / Non**. En Auto, la décision vient de l'analyse de la vidéo.
@@ -71,3 +71,7 @@ Le profil Dolby Vision est détecté. Profils 7/8 : la base HDR10 est conservée
 | `logo.jpg` | logo (cf. `release/logo.jpg` du dépôt) |
 | `%LOCALAPPDATA%\Convert-ToHEVC\settings.json` | réglages utilisateur (profil, mode, options, mises à jour) |
 | `log.txt` (dossier de sortie) | journal détaillé |
+
+
+## Sources .ts (MPEG-TS)
+Un fichier .ts dont l'audio AAC est endommagé faisait échouer la conversion en fin d'encodage (erreur `aac_adtstoasc`). Depuis la V8l, l'audio de ces fichiers est contrôlé avant l'encodage ; s'il est endommagé, il est ré-encodé automatiquement (AC-3 / AAC) et un nouvel essai automatique a lieu si l'erreur survient en cours de route. Les paquets corrompus du flux sont ignorés (`discardcorrupt`). Le journal indique « Flux audio endommage ».
